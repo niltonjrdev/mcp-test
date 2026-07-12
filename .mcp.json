@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "mcp-test": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "C:\\Users\\Nilton Junior\\mcp-test\\dist\\index.js"
+      ],
+      "env": {}
+    }
+  }
+}

@@ -26,7 +26,7 @@ server.registerTool(
   {
     title: "Consultar regras de admissão e demissão",
     description:
-      "Consulta as regras de admissão e/ou demissão trabalhista de um país (Brasil, EUA, México, Colômbia ou Argentina).",
+      "Consulta as regras de admissão e/ou demissão trabalhista de um país (Brasil, EUA, México).",
     inputSchema: {
       pais: z.enum(PAISES).describe("País a consultar"),
       topico: z
