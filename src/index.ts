@@ -5,13 +5,22 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
 
-const PAISES = ["brasil", "eua", "mexico"] as const;
+const TOPICOS = [
+  "admissao",
+  "demissao",
+  "atestados",
+  "ferias",
+  "afastamento_inss",
+  "aposentadoria",
+  "doencas_incapacitantes",
+  "todos",
+] as const;
 
 // Ponto de troca futura: hoje lemos um arquivo JSON local; quando migrar para
 // banco de dados, substitua o corpo desta função por uma consulta ao DB
 // (mantendo a mesma assinatura de retorno) — o resto do servidor não muda.
 async function carregarRegrasTrabalhistas() {
-  const dataPath = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "labor-rules.json");
+  const dataPath = join(dirname(fileURLToPath(import.meta.url)), "..", "data", "regras-trabalhistas-br-2026.json");
   const raw = await readFile(dataPath, "utf-8");
   return JSON.parse(raw);
 }
@@ -24,35 +33,67 @@ const server = new McpServer({
 server.registerTool(
   "consultar_regras_trabalhistas",
   {
-    title: "Consultar regras de admissão e demissão",
+    title: "Consultar regras trabalhistas do Brasil",
     description:
-      "Consulta as regras de admissão e/ou demissão trabalhista de um país (Brasil, EUA, México).",
+      "Use esta ferramenta sempre que a pergunta envolver regras trabalhistas brasileiras (CLT) ou benefícios do INSS — admissão, demissão, atestados, férias, afastamento/INSS, aposentadoria, ou doenças/CID que dispensam carência. " +
+      "Chame esta ferramenta mesmo que você acredite já saber a resposta: os dados aqui podem ter sido atualizados manualmente e são a fonte de verdade para este servidor, não a sua memória de treinamento. " +
+      "Não responda esse tipo de pergunta de memória sem antes consultar esta ferramenta.",
     inputSchema: {
-      pais: z.enum(PAISES).describe("País a consultar"),
       topico: z
-        .enum(["admissao", "demissao", "ambos"])
-        .default("ambos")
-        .describe("Qual parte das regras retornar"),
+        .enum(TOPICOS)
+        .default("todos")
+        .describe("Tópico a consultar, ou 'todos' para a base completa"),
+      busca: z
+        .string()
+        .optional()
+        .describe(
+          "Filtra o tópico 'doencas_incapacitantes' por nome da doença ou código CID (busca parcial, case-insensitive)",
+        ),
     },
   },
-  async ({ pais, topico }) => {
+  async ({ topico, busca }) => {
     const dados = await carregarRegrasTrabalhistas();
-    const infoPais = dados.paises[pais];
 
-    if (!infoPais) {
+    if (topico === "todos") {
       return {
-        isError: true,
-        content: [{ type: "text", text: `País "${pais}" não encontrado na base de conhecimento.` }],
+        content: [{ type: "text", text: JSON.stringify(dados, null, 2) }],
       };
     }
 
-    const resultado =
-      topico === "ambos"
-        ? infoPais
-        : { nome: infoPais.nome, base_legal: infoPais.base_legal, [topico]: infoPais[topico] };
+    const topicoEncontrado = dados.topicos.find((t: { id: string }) => t.id === topico);
+
+    if (!topicoEncontrado) {
+      return {
+        isError: true,
+        content: [{ type: "text", text: `Tópico "${topico}" não encontrado na base de conhecimento.` }],
+      };
+    }
+
+    if (topico === "doencas_incapacitantes" && busca) {
+      const termo = busca.toLowerCase();
+      const doencas = (
+        topicoEncontrado as { doencas: { nome: string; cid10: string; cid11: string }[] }
+      ).doencas.filter(
+        (d) =>
+          d.nome.toLowerCase().includes(termo) ||
+          d.cid10.toLowerCase().includes(termo) ||
+          d.cid11.toLowerCase().includes(termo),
+      );
+
+      if (doencas.length === 0) {
+        return {
+          isError: true,
+          content: [{ type: "text", text: `Nenhuma doença encontrada para "${busca}".` }],
+        };
+      }
+
+      return {
+        content: [{ type: "text", text: JSON.stringify(doencas, null, 2) }],
+      };
+    }
 
     return {
-      content: [{ type: "text", text: JSON.stringify(resultado, null, 2) }],
+      content: [{ type: "text", text: JSON.stringify(topicoEncontrado, null, 2) }],
     };
   },
 );

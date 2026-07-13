@@ -1,0 +1,333 @@
+{
+  "metadata": {
+    "titulo": "Regras Trabalhistas Brasileiras - RH",
+    "versao": "2026.1",
+    "ultima_atualizacao": "2026-07",
+    "pais": "BR",
+    "publico_alvo": "MCP server - consulta automatizada por RH/Ops",
+    "valores_referencia_2026": {
+      "salario_minimo": 1621.00,
+      "teto_inss": 8475.55,
+      "moeda": "BRL"
+    },
+    "observacao": "Documento não substitui aconselhamento jurídico. Valores e regras sujeitos a atualização por portarias, decretos e decisões do STF/TST."
+  },
+  "topicos": [
+    {
+      "id": "admissao",
+      "titulo": "Admissão",
+      "lei_base": [
+        {"norma": "CLT - Decreto-Lei 5.452/1943", "artigos": "442 a 456"}
+      ],
+      "regra_geral": "Registro do empregado deve ser feito na Carteira de Trabalho Digital (CTD) desde a admissão, integrado ao eSocial. Documentos obrigatórios: CPF, RG, comprovante de residência, PIS/PASEP (ou CTPS), exames admissionais (ASO - NR-7).",
+      "regras_especificas": [
+        {
+          "nome": "Contrato por prazo indeterminado",
+          "descricao": "Modalidade padrão de contratação, sem data de término definida.",
+          "artigo": "CLT, regra geral"
+        },
+        {
+          "nome": "Contrato por prazo determinado",
+          "descricao": "Contrato com data ou evento de término definido.",
+          "artigo": "CLT art. 443"
+        },
+        {
+          "nome": "Contrato intermitente",
+          "descricao": "Prestação de serviço não contínua, com convocação e pagamento por período trabalhado.",
+          "artigo": "CLT art. 452-A, incluído pela Lei 13.467/2017"
+        },
+        {
+          "nome": "Contrato de experiência",
+          "descricao": "Prazo determinado de até 90 dias, usado para avaliação mútua antes da efetivação.",
+          "artigo": "CLT art. 445, parágrafo único"
+        }
+      ],
+      "jornada": {
+        "padrao": "8h diárias / 44h semanais, com até 2h extras/dia",
+        "artigo": "CLT art. 58",
+        "modalidades_aceitas": [
+          {"nome": "12x36", "artigo": "CLT art. 59-A"},
+          {"nome": "Banco de horas", "artigo": "CLT art. 59, §2º"},
+          {"nome": "Home office / teletrabalho", "artigo": "CLT arts. 75-A a 75-E"}
+        ]
+      },
+      "pontos_de_atencao_2026": [
+        "Teletrabalho exige contrato detalhado especificando equipamentos, custos e horários.",
+        "NR-17 atualizada exige orientação ergonômica obrigatória mesmo em home office.",
+        "Todo o processo admissional é rastreado digitalmente pelo eSocial."
+      ]
+    },
+    {
+      "id": "demissao",
+      "titulo": "Demissão",
+      "lei_base": [
+        {"norma": "CLT - Decreto-Lei 5.452/1943", "artigos": "477 a 486"},
+        {"norma": "CLT art. 482", "artigos": "justa causa"},
+        {"norma": "Lei 13.467/2017", "artigos": "reforma trabalhista, incluiu art. 484-A"},
+        {"norma": "Lei 12.506/2011", "artigos": "aviso prévio proporcional"}
+      ],
+      "regra_geral": "Existem múltiplos tipos de rescisão contratual, cada um com verbas rescisórias e prazos específicos. Prazo de pagamento das verbas: até 10 dias corridos a contar do término do contrato.",
+      "regras_especificas": [
+        {
+          "nome": "Sem justa causa",
+          "descricao": "Empresa paga aviso prévio, 13º proporcional, férias proporcionais + 1/3, saldo de salário, multa de 40% do FGTS.",
+          "artigo": "CLT arts. 477-479"
+        },
+        {
+          "nome": "Com justa causa",
+          "descricao": "Demissão motivada por falta grave do empregado; perde direito a aviso prévio, multa do FGTS e férias proporcionais.",
+          "artigo": "CLT art. 482"
+        },
+        {
+          "nome": "Pedido de demissão",
+          "descricao": "Empregado solicita desligamento; sem multa de FGTS, sem saque do FGTS (salvo exceções).",
+          "artigo": "CLT arts. 477 e 487"
+        },
+        {
+          "nome": "Rescisão indireta",
+          "descricao": "'Demissão do empregador' por falta grave da empresa; gera os mesmos direitos da demissão sem justa causa.",
+          "artigo": "CLT art. 483"
+        },
+        {
+          "nome": "Acordo mútuo (distrato)",
+          "descricao": "Aviso prévio e multa do FGTS reduzidos pela metade (20% de multa); saque de até 80% do FGTS.",
+          "artigo": "CLT art. 484-A, incluído pela Lei 13.467/2017"
+        }
+      ],
+      "prazo_pagamento_verbas": {
+        "dias_corridos": 10,
+        "artigo": "CLT art. 477, §6º, com redação dada pela Lei 13.467/2017"
+      },
+      "aviso_previo": {
+        "regra": "30 dias + 3 dias por ano trabalhado, até o limite de 90 dias",
+        "lei": "Lei 12.506/2011"
+      },
+      "estabilidades_que_impedem_demissao_sem_justa_causa": [
+        {"situacao": "Gestante", "periodo": "Até 5 meses após o parto"},
+        {"situacao": "Acidentado (auxílio-doença acidentário B-91)", "periodo": "12 meses após retorno", "artigo": "art. 118, Lei 8.213/1991"},
+        {"situacao": "Membro da CIPA", "periodo": "Conforme mandato + estabilidade legal"},
+        {"situacao": "Dirigente sindical", "periodo": "Conforme mandato + estabilidade legal"}
+      ],
+      "pontos_de_atencao_2026": [
+        "Homologação sindical não é mais obrigatória desde a Reforma de 2017.",
+        "eSocial centraliza o registro da rescisão, dificultando irregularidades.",
+        "FGTS Digital com pagamento via Pix permite rastreamento de atrasos em tempo real.",
+        "Prescrição bienal: 2 anos após a rescisão para ajuizar ação trabalhista (art. 7º, XXIX, CF).",
+        "Prescrição quinquenal: só é possível cobrar os últimos 5 anos de direitos."
+      ]
+    },
+    {
+      "id": "atestados",
+      "titulo": "Atestados Médicos",
+      "lei_base": [
+        {"norma": "CLT art. 473", "artigos": "afastamentos justificados"},
+        {"norma": "Lei 605/1949", "artigos": "art. 6º - repouso remunerado"},
+        {"norma": "Lei 8.213/1991", "artigos": "arts. 59 a 63 - benefício INSS"}
+      ],
+      "regra_geral": "Atestado médico válido justifica falta/afastamento e deve conter: nome do paciente, data, diagnóstico ou CID (sujeito a sigilo médico), assinatura e CRM do médico, período de afastamento. Empresa não pode se recusar a aceitar atestado válido.",
+      "regras_especificas": [
+        {
+          "nome": "Primeiros 15 dias",
+          "descricao": "Empresa paga salário integral durante o afastamento.",
+          "artigo": "art. 60, §3º, Lei 8.213/1991"
+        },
+        {
+          "nome": "A partir do 16º dia",
+          "descricao": "INSS assume o pagamento via auxílio-doença (auxílio por incapacidade temporária).",
+          "artigo": "Lei 8.213/1991"
+        }
+      ],
+      "sistema_digital": {
+        "nome": "AtestMed",
+        "descricao": "Sistema do INSS que permite envio de atestados digitais para análise documental, sem necessidade de perícia presencial.",
+        "prazo_por_atestado_dias": 90,
+        "prazo_maximo_acumulado_dias": 180,
+        "norma": "Portaria Conjunta MPS/INSS nº 14/2026",
+        "vigencia": "Medida temporária, sujeita a renovação (180 dias de vigência inicial)"
+      },
+      "pontos_de_atencao_2026": [
+        "AtestMed ampliou o prazo de análise documental de 60 para 90 dias por atestado em 2026.",
+        "Soma de todos os atestados enviados via AtestMed não pode ultrapassar 180 dias."
+      ]
+    },
+    {
+      "id": "ferias",
+      "titulo": "Férias",
+      "lei_base": [
+        {"norma": "CLT - Decreto-Lei 5.452/1943", "artigos": "129 a 153, com redação dada pela Lei 13.467/2017"},
+        {"norma": "Constituição Federal", "artigos": "art. 7º, XVII - 1/3 constitucional"}
+      ],
+      "regra_geral": "Direito a 30 dias de férias após 12 meses de trabalho (período aquisitivo). Pagamento inclui remuneração das férias + 1/3 constitucional, pago até 2 dias antes do início do gozo.",
+      "regras_especificas": [
+        {
+          "nome": "Parcelamento",
+          "descricao": "Pode ser dividido em até 3 períodos, mediante concordância do empregado. Um período deve ter no mínimo 14 dias corridos; os demais não podem ser inferiores a 5 dias cada.",
+          "artigo": "CLT art. 134, §1º"
+        },
+        {
+          "nome": "Abono pecuniário",
+          "descricao": "Empregado pode 'vender' até 1/3 das férias, por opção própria.",
+          "artigo": "CLT art. 143"
+        },
+        {
+          "nome": "Redução por faltas injustificadas",
+          "descricao": "Faltas injustificadas no período aquisitivo reduzem os dias de férias conforme tabela escalonada.",
+          "artigo": "CLT art. 130"
+        },
+        {
+          "nome": "Férias vencidas",
+          "descricao": "Não concedidas no prazo de 12 meses subsequentes ao período aquisitivo geram pagamento em dobro.",
+          "artigo": "CLT art. 137"
+        }
+      ],
+      "pontos_de_atencao_2026": [
+        "eSocial registra digitalmente todo o histórico de férias, dificultando ocultação de irregularidades."
+      ]
+    },
+    {
+      "id": "afastamento_inss",
+      "titulo": "Afastamento / INSS",
+      "lei_base": [
+        {"norma": "Lei 8.213/1991", "artigos": "arts. 59 a 63 e art. 118"},
+        {"norma": "Decreto 3.048/1999", "artigos": "regulamentação"}
+      ],
+      "regra_geral": "Primeiros 15 dias de afastamento por doença/acidente são pagos pela empresa (salário integral). A partir do 16º dia, o INSS assume via auxílio por incapacidade temporária (antigo auxílio-doença).",
+      "requisitos": {
+        "incapacidade": "Mínimo de 15 dias consecutivos ou intercalados dentro de 60 dias",
+        "carencia": "12 contribuições mensais",
+        "carencia_dispensada_em": [
+          "Acidente de qualquer natureza",
+          "Doenças graves listadas no art. 151 da Lei 8.213/1991: tuberculose ativa, neoplasia maligna, HIV/AIDS, cardiopatia grave, AVC, esclerose múltipla, entre outras"
+        ]
+      },
+      "calculo_beneficio": {
+        "percentual": "91% do salário de benefício",
+        "base_calculo": "Média de 100% dos salários de contribuição desde julho de 1994",
+        "valor_minimo": 1621.00,
+        "valor_maximo": 8475.55
+      },
+      "regras_especificas": [
+        {
+          "nome": "B-31 (auxílio-doença previdenciário)",
+          "descricao": "Doença/acidente sem relação com o trabalho. Não gera estabilidade; empresa não recolhe FGTS durante o afastamento.",
+          "artigo": "Lei 8.213/1991"
+        },
+        {
+          "nome": "B-91 (auxílio-doença acidentário)",
+          "descricao": "Doença/acidente relacionado ao trabalho, exige CAT (Comunicação de Acidente de Trabalho, prazo de 1 dia útil). Garante estabilidade de 12 meses após o retorno e mantém recolhimento de FGTS.",
+          "artigo": "art. 118, Lei 8.213/1991"
+        }
+      ],
+      "solicitacao": {
+        "canais": ["Meu INSS (portal/app)", "Central telefônica 135"],
+        "recurso_indeferimento": "30 dias via administrativa, ou ação judicial com nova perícia"
+      },
+      "sistema_digital": {
+        "nome": "AtestMed",
+        "descricao": "Amplia análise documental sem perícia presencial para até 90 dias por atestado, soma máxima de 180 dias.",
+        "norma": "Portaria Conjunta MPS/INSS nº 14/2026",
+        "vigencia": "Medida temporária"
+      },
+      "pontos_de_atencao_2026": [
+        "Estabilidade do B-91: 12 meses após o retorno ao trabalho, mesmo sendo modalidade acidentária.",
+        "Trabalhador em benefício não pode exercer atividade remunerada durante o afastamento, sob pena de cessação e devolução de valores (art. 115, Lei 8.213/1991), exceto em caso de múltiplos vínculos com incapacidade restrita a um deles.",
+        "Se a incapacidade se tornar permanente, o benefício é convertido em aposentadoria por incapacidade permanente."
+      ]
+    },
+    {
+      "id": "aposentadoria",
+      "titulo": "Aposentadoria",
+      "lei_base": [
+        {"norma": "Emenda Constitucional 103/2019", "artigos": "Reforma da Previdência"},
+        {"norma": "Lei 8.213/1991", "artigos": "regulamentação complementar"}
+      ],
+      "regra_geral": "Regime Geral de Previdência Social (RGPS) para trabalhadores CLT. Regra permanente aplica-se a quem começou a contribuir após 13/11/2019; regras de transição aplicam-se a quem já contribuía antes dessa data.",
+      "regra_permanente": {
+        "idade_minima": {"homem": "65 anos", "mulher": "62 anos"},
+        "tempo_minimo_contribuicao": {"homem": "20 anos", "mulher": "15 anos"}
+      },
+      "regras_transicao_2026": [
+        {
+          "nome": "Regra por pontos",
+          "descricao": "Soma de idade + tempo de contribuição.",
+          "requisito_2026": {"homem": "103 pontos + 35 anos de contribuição", "mulher": "93 pontos + 30 anos de contribuição"},
+          "evolucao": "Sobe 1 ponto/ano até 105 (homem, em 2028) e 100 (mulher, em 2033)"
+        },
+        {
+          "nome": "Idade progressiva",
+          "descricao": "Idade mínima escalonada + tempo de contribuição fixo.",
+          "requisito_2026": {"homem": "64 anos e 6 meses + 35 anos de contribuição", "mulher": "59 anos e 6 meses + 30 anos de contribuição"},
+          "evolucao": "Sobe 6 meses/ano até atingir 65/62"
+        },
+        {
+          "nome": "Pedágio de 50%",
+          "descricao": "Para quem estava a até 2 anos de completar o tempo de contribuição em 13/11/2019. Paga o tempo que faltava + 50% adicional. Sem idade mínima.",
+          "calculo": "Fator previdenciário sobre média dos 80% maiores salários",
+          "status_2026": "Praticamente esgotada (poucos beneficiários remanescentes)"
+        },
+        {
+          "nome": "Pedágio de 100%",
+          "descricao": "Idade mínima + tempo de contribuição integral + pedágio de 100% do tempo que faltava em 13/11/2019.",
+          "requisito_2026": {"homem": "60 anos + 35 anos de contribuição + pedágio", "mulher": "57 anos + 30 anos de contribuição + pedágio"},
+          "calculo": "100% da média salarial desde jul/1994, sem fator previdenciário",
+          "vantagem": "Indicada para quem tem média salarial alta"
+        }
+      ],
+      "calculo_geral": {
+        "formula": "60% da média de todos os salários de contribuição desde jul/1994, + 2% por ano que exceder 20 anos (homem) ou 15 anos (mulher) de contribuição",
+        "aplicavel_a": "Regra permanente e maioria das regras de transição"
+      },
+      "modalidades_especiais": [
+        {
+          "nome": "Aposentadoria por incapacidade permanente",
+          "descricao": "Antiga aposentadoria por invalidez. Sem idade mínima, exige carência de 12 meses (dispensada em acidente ou doenças graves do art. 151, Lei 8.213/1991), mediante perícia médica do INSS."
+        },
+        {
+          "nome": "Aposentadoria rural",
+          "descricao": "Redução de 5 anos na idade mínima, não alterada pela EC 103/2019.",
+          "requisito": {"homem": "60 anos + 15 anos de atividade rural", "mulher": "55 anos + 15 anos de atividade rural"}
+        }
+      ],
+      "pontos_de_atencao_2026": [
+        "Quem completou todos os requisitos antes de 13/11/2019 tem direito adquirido às regras antigas, mesmo requerendo o benefício apenas em 2026.",
+        "Servidores públicos (RPPS) têm regras próprias: idade mínima 65/62 anos, 25 anos de contribuição, 10 anos no serviço público, 5 anos no cargo (Lei 9.717/1998 e EC 103/2019), podendo variar por ente federativo.",
+        "Aposentadoria compulsória para servidores públicos: 75 anos (LC 152/2015)."
+      ]
+    },
+    {
+      "id": "doencas_incapacitantes",
+      "titulo": "Doenças que Dispensam Carência (Incapacidade Temporária/Permanente)",
+      "lei_base": [
+        {"norma": "Lei 8.213/1991, art. 26, II e art. 151", "artigos": "isenção de carência para benefícios por incapacidade"},
+        {"norma": "Portaria Interministerial MTP/MS nº 22/2022", "artigos": "atualizou e ampliou a lista de 14 para 17 doenças/afecções, vigente desde 03/10/2022"}
+      ],
+      "regra_geral": "Estas 17 doenças/afecções dispensam a carência de 12 contribuições mensais para concessão de auxílio por incapacidade temporária (B31) ou aposentadoria por incapacidade permanente (B32), desde que a incapacidade tenha se manifestado após a filiação ao RGPS e seja comprovada por perícia médica do INSS (ou análise documental via Atestmed). ATENÇÃO: esta NÃO é uma lista fechada de 'todas as doenças reconhecidas pelo INSS' — qualquer doença ou lesão pode gerar direito ao benefício por incapacidade mediante perícia médica, cumprida a carência normal. Esta lista específica só dispensa a carência.",
+      "observacao_cid": "O INSS e o sistema de saúde brasileiro utilizam oficialmente a CID-10 na perícia médica. A CID-11, adotada pela OMS em 2022, tem implementação oficial no Brasil prevista pelo Ministério da Saúde somente para 2027 — os códigos CID-11 abaixo são referência complementar/de transição, fornecidos para consulta futura, e não substituem a CID-10 nos processos atuais do INSS. Sempre confirmar o código exato no navegador oficial da CID-11 da OMS (icd.who.int) antes de uso formal.",
+      "doencas": [
+        {"nome": "Tuberculose ativa", "cid10": "A15-A19", "cid11": "1B10-1B14", "tipo_incapacidade": "temporária ou permanente"},
+        {"nome": "Hanseníase", "cid10": "A30", "cid11": "1B20", "tipo_incapacidade": "temporária ou permanente"},
+        {"nome": "Transtorno mental grave (com alienação mental)", "cid10": "F00-F03, F20-F29", "cid11": "6D80-6D8Z, 6A20-6A25", "tipo_incapacidade": "temporária ou permanente"},
+        {"nome": "Neoplasia maligna (câncer)", "cid10": "C00-C97", "cid11": "2A00-2D4Z", "tipo_incapacidade": "temporária ou permanente"},
+        {"nome": "Cegueira", "cid10": "H54.0, H54.1", "cid11": "9D90", "tipo_incapacidade": "permanente"},
+        {"nome": "Paralisia irreversível e incapacitante", "cid10": "G80-G83", "cid11": "8B20-8B2Z (aproximado)", "tipo_incapacidade": "permanente"},
+        {"nome": "Cardiopatia grave", "cid10": "I05-I09, I20-I25, I34-I39, I42, I50", "cid11": "BA00-BE2Z (aproximado)", "tipo_incapacidade": "temporária ou permanente"},
+        {"nome": "Doença de Parkinson", "cid10": "G20", "cid11": "8A00.0", "tipo_incapacidade": "permanente"},
+        {"nome": "Espondilite anquilosante", "cid10": "M45", "cid11": "FA92", "tipo_incapacidade": "temporária ou permanente"},
+        {"nome": "Nefropatia grave", "cid10": "N17-N19", "cid11": "GB61", "tipo_incapacidade": "temporária ou permanente"},
+        {"nome": "Estado avançado da doença de Paget (osteíte deformante)", "cid10": "M88", "cid11": "FA80", "tipo_incapacidade": "permanente"},
+        {"nome": "Síndrome da deficiência imunológica adquirida (AIDS)", "cid10": "B20-B24", "cid11": "1C62", "tipo_incapacidade": "temporária ou permanente"},
+        {"nome": "Contaminação por radiação", "cid10": "T66", "cid11": "NF60-NF6Z (aproximado)", "tipo_incapacidade": "temporária ou permanente"},
+        {"nome": "Hepatopatia grave", "cid10": "K70-K76", "cid11": "DB90-DB9Z (aproximado)", "tipo_incapacidade": "temporária ou permanente"},
+        {"nome": "Esclerose múltipla", "cid10": "G35", "cid11": "8A40", "tipo_incapacidade": "temporária ou permanente"},
+        {"nome": "Acidente vascular encefálico (AVC agudo)", "cid10": "I60-I64", "cid11": "8B00-8B2Z (aproximado)", "tipo_incapacidade": "temporária ou permanente"},
+        {"nome": "Abdome agudo cirúrgico", "cid10": "R10.0", "cid11": "não codificado de forma estável na CID-11 (achado clínico, não diagnóstico)", "tipo_incapacidade": "temporária"}
+      ],
+      "pontos_de_atencao_2026": [
+        "A jurisprudência majoritária entende esta lista como exemplificativa (não taxativa) — outras doenças graves comprovadamente incapacitantes também podem ser reconhecidas por via judicial.",
+        "A isenção de carência vale apenas se a doença/lesão teve início após a filiação ao RGPS; doença preexistente à filiação não dá direito ao benefício por ela, salvo agravamento/progressão posterior.",
+        "Códigos CID-10 apresentados em faixa (ex: C00-C97) são categorias/capítulos; o diagnóstico específico do segurado usa o código de 3 a 4 dígitos exato dentro dessa faixa.",
+        "Códigos CID-11 marcados como 'aproximado' cobrem o bloco/capítulo correspondente, mas não foram confirmados dígito a dígito contra o navegador oficial da OMS — validar antes de uso formal."
+      ]
+    }
+  ]
+}
